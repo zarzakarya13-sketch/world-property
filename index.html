@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Property — Global Real Estate, Hotels, Vehicles &amp; Services</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -1463,6 +1464,15 @@
     async function signInWithPi() {
       const btn = document.getElementById("pi-signin-btn");
       const userBox = document.getElementById("pi-auth-user-box");
+      if (typeof window.Pi === "undefined") {
+        await new Promise((resolve, reject) => {
+          const sc = document.createElement("script");
+          sc.src = "https://sdk.minepi.com/pi-sdk.js";
+          sc.onload = resolve;
+          sc.onerror = () => reject(new Error("Failed to load Pi SDK"));
+          document.head.appendChild(sc);
+        });
+      }
       if (typeof window.Pi === "undefined") {
         showToast(state.lang === "ar" ? "يرجى فتح التطبيق داخل Pi Browser لتسجيل الدخول عبر Pi" : "Please open inside Pi Browser to sign in with Pi");
         return;
